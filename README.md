@@ -25,6 +25,7 @@
 
 <details>
 <summary><a name="medium-findings"><img src="assets/findings/medium-toggle.svg" width="96%" align="middle" alt="7 medium-severity findings, click to expand"/></a></summary>
+<br/>
 
 <p align="center">
   <a href="https://0xrox.xyz/findings"><img src="assets/findings/medium-01.svg" width="49%" alt="Medium: Centrifuge — Route draw is booked as cash before the route releases shares, letting another pool inflate the share price"/></a>
