@@ -3,11 +3,11 @@
 <p align="center"><a href="https://0xrox.xyz"><img src="assets/banner.svg" width="100%" alt="0xrox — Web3 Security Researcher · Protocol Engineer. Breaking DeFi before attackers do."/></a></p>
 
 <p align="center">
-  <a href="https://0xrox.xyz"><img src="assets/nav/site.svg" height="44" alt="Website"/></a>
-  <a href="https://0xrox.xyz/findings"><img src="assets/nav/findings.svg" height="44" alt="Findings"/></a>
-  <a href="https://0xrox.xyz/contests"><img src="assets/nav/contests.svg" height="44" alt="Contests"/></a>
-  <a href="mailto:rahulkundan60@gmail.com"><img src="assets/nav/email.svg" height="44" alt="Email"/></a>
-  <a href="https://www.linkedin.com/in/rahul-kundan-63b4b3248/"><img src="assets/nav/linkedin.svg" height="44" alt="LinkedIn"/></a>
+  <a href="https://0xrox.xyz"><img src="assets/nav/site.svg" height="40" alt="Website"/></a>
+  <a href="https://0xrox.xyz/findings"><img src="assets/nav/findings.svg" height="40" alt="Findings"/></a>
+  <a href="https://0xrox.xyz/contests"><img src="assets/nav/contests.svg" height="40" alt="Contests"/></a>
+  <a href="mailto:rahulkundan60@gmail.com"><img src="assets/nav/email.svg" height="40" alt="Email"/></a>
+  <a href="https://www.linkedin.com/in/rahul-kundan-63b4b3248/"><img src="assets/nav/linkedin.svg" height="40" alt="LinkedIn"/></a>
 </p>
 
 <p align="center"><a href="https://0xrox.xyz"><img src="assets/stats.svg" width="100%" alt="6 high and 7 medium severity findings · 15+ contests (public &amp; private) · $300M+ TVL secured · best rank #2 (Gardenfi · Code4rena)"/></a></p>
@@ -24,7 +24,7 @@
 </p>
 
 <details>
-<summary><img src="assets/findings/medium-toggle.svg" width="96%" align="middle" alt="7 medium-severity findings, click to expand"/></summary>
+<summary><a name="medium-findings"><img src="assets/findings/medium-toggle.svg" width="96%" align="middle" alt="7 medium-severity findings, click to expand"/></a></summary>
 
 <p align="center">
   <a href="https://0xrox.xyz/findings"><img src="assets/findings/medium-01.svg" width="49%" alt="Medium: Centrifuge — Route draw is booked as cash before the route releases shares, letting another pool inflate the share price"/></a>
@@ -38,7 +38,7 @@
 
 </details>
 
-<p align="center"><sub>Some findings are private and not listed · full, up-to-date list at <a href="https://0xrox.xyz/findings">0xrox.xyz/findings</a></sub></p>
+<p align="center"><a href="https://0xrox.xyz/findings"><img src="assets/findings/note.svg" width="100%" alt="Some findings are private and not listed. Full, up-to-date list at 0xrox.xyz/findings"/></a></p>
 
 <p align="center"><a href="https://0xrox.xyz/findings"><img src="assets/attack-surface.svg" width="100%" alt="Attack surface: Liquidation logic (3), Oracle &amp; TWAP manipulation (4), Initialization &amp; access (1), Share price &amp; accounting (1), Automation &amp; position mgmt (2), Pause &amp; control bypass (1), Token compatibility (1)"/></a></p>
 
