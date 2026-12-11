@@ -974,6 +974,7 @@ def build_readme(D, S, cards):
     # The <a name> wrapper stops GitHub from turning the image into a link to the SVG file,
     # so clicking anywhere on the bar expands the section.
     out.append(f'<summary><a name="medium-findings">{img("assets/findings/medium-toggle.svg", toggle_alt, "96%", align="middle")}</a></summary>')
+    out.append("<br/>")
     out.append("")
     out += grid(meds)
     out.append("")
