@@ -559,34 +559,51 @@ def build_banner(D, S):
 
 # ── 2. nav buttons ───────────────────────────────────────────────────────────
 def build_button(label, ico, rel, primary=False, upper=True):
-    size, ls, h = 13, 1.6, 44
+    """Compact pill button: all five fit on one row even in a ~576 px README column."""
+    size, ls, h, pad, isz, gap = 12, 1.0, 40, 12, 16, 7
     shown = label.upper() if upper else label
     tw = text_width(shown, "jb700", size, ls)
-    w = int(round(18 + 18 + 10 + tw + 16))
+    w = int(round(pad + isz + gap + tw + pad))
     s = SVG(w, h, label)
     if primary:
         g = s.id("pg")
         s.defs.append(f'<linearGradient id="{g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ADCF0"/>'
                       f'<stop offset="1" stop-color="{C["accent"]}"/></linearGradient>')
-        s.body.append(f'<rect width="{w}" height="{h}" rx="12" fill="url(#{g})"/>')
+        s.body.append(f'<rect width="{w}" height="{h}" rx="11" fill="url(#{g})"/>')
         fg = "#071216"
         sh, cp = s.id("sh"), s.id("cp")
         s.defs.append(f'<linearGradient id="{sh}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
                       f'<stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>')
-        s.defs.append(f'<clipPath id="{cp}"><rect width="{w}" height="{h}" rx="12"/></clipPath>')
-        s.body.append(f'<g clip-path="url(#{cp})"><rect y="0" width="60" height="{h}" fill="url(#{sh})" transform="skewX(-20)">'
-                      f'<animate attributeName="x" values="-90;{w + 60};{w + 60}" keyTimes="0;.3;1" dur="4s" repeatCount="indefinite"/></rect></g>')
+        s.defs.append(f'<clipPath id="{cp}"><rect width="{w}" height="{h}" rx="11"/></clipPath>')
+        s.body.append(f'<g clip-path="url(#{cp})"><rect y="0" width="54" height="{h}" fill="url(#{sh})" transform="skewX(-20)">'
+                      f'<animate attributeName="x" values="-80;{w + 60};{w + 60}" keyTimes="0;.3;1" dur="4s" repeatCount="indefinite"/></rect></g>')
     else:
-        s.body.append(f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="11.5" fill="#101317" stroke="#2A3038"/>')
+        s.body.append(f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="10.5" fill="#101317" stroke="#2A3038"/>')
         fg = "#E6E8EB"
     icol = fg if primary else C["accent"]
+    iy = (h - isz) / 2
     if ico == "linkedin":
-        s.body.append(f'<rect x="19" y="13" width="18" height="18" rx="4.5" stroke="{icol}" stroke-width="1.8"/>')
-        s.body.append(s.text(28, 26.2, "in", "jb800", 10.5, icol, anchor="middle"))
+        s.body.append(f'<rect x="{pad + .9}" y="{iy + .9}" width="{isz - 1.8}" height="{isz - 1.8}" rx="4" stroke="{icol}" stroke-width="1.7"/>')
+        s.body.append(s.text(pad + isz / 2, iy + 11.6, "in", "jb800", 9.5, icol, anchor="middle"))
     else:
-        s.body.append(icon(ico, 19, 13, 18, icol, sw=2))
-    s.body.append(s.text(46, 27, shown, "jb700", size, fg, ls=ls))
+        s.body.append(icon(ico, pad, iy, isz, icol, sw=2.1))
+    s.body.append(s.text(pad + isz + gap, h / 2 + 4.3, shown, "jb700", size, fg, ls=ls))
     return s.save(rel)
+
+
+def build_note(D):
+    """Slim bar under the findings: the private-findings note, in the same type as the cards."""
+    W, H = 1200, 66
+    url = D["links"]["findings"].split("//")[1]
+    s = SVG(W, H, f"Some findings are private and not listed. Full, up-to-date list at {url}")
+    card_start(s, 16, glows=[(1200, 33, 460, C["accent"], .09)])
+    s.body.append(icon("lock", 30, 22, 20, C["muted"], sw=1.9))
+    s.body.append(s.text(62, 39, "Some findings are private and not listed", "sg400", 16.5, C["muted"]))
+    s.body.append(s.runs(W - 62, 39, [("Full, up-to-date list at  ", "sg400", 16.5, C["muted"], 0),
+                                       (url, "jb700", 15, C["accent"], .2)], anchor="end"))
+    s.body.append(icon("arrow-up-right", W - 52, 23, 20, C["accent"], sw=2.2))
+    card_end(s, 16, highlight=False)
+    return s.save("findings/note.svg")
 
 
 # ── 3. stats strip ───────────────────────────────────────────────────────────
@@ -927,7 +944,7 @@ def build_readme(D, S, cards):
     for href, src, alt in [(L["site"], "assets/nav/site.svg", "Website"), (L["findings"], "assets/nav/findings.svg", "Findings"),
                            (L["contests"], "assets/nav/contests.svg", "Contests"), (f"mailto:{L['email']}", "assets/nav/email.svg", "Email"),
                            (L["linkedin"], "assets/nav/linkedin.svg", "LinkedIn")]:
-        out.append(f'  <a href="{href}">{img(src, alt, height=44)}</a>')
+        out.append(f'  <a href="{href}">{img(src, alt, height=40)}</a>')
     out.append("</p>")
     out.append("")
     st = D["stats"]
@@ -954,13 +971,16 @@ def build_readme(D, S, cards):
     out.append("")
     out.append("<details>")
     toggle_alt = f"{S['medium']} medium-severity findings, click to expand"
-    out.append(f'<summary>{img("assets/findings/medium-toggle.svg", toggle_alt, "96%", align="middle")}</summary>')
+    # The <a name> wrapper stops GitHub from turning the image into a link to the SVG file,
+    # so clicking anywhere on the bar expands the section.
+    out.append(f'<summary><a name="medium-findings">{img("assets/findings/medium-toggle.svg", toggle_alt, "96%", align="middle")}</a></summary>')
     out.append("")
     out += grid(meds)
     out.append("")
     out.append("</details>")
     out.append("")
-    out.append(f'<p align="center"><sub>Some findings are private and not listed · full, up-to-date list at <a href="{L["findings"]}">0xrox.xyz/findings</a></sub></p>')
+    note_alt = f"Some findings are private and not listed. Full, up-to-date list at {L['findings'].split('//')[1]}"
+    out.append(f'<p align="center"><a href="{L["findings"]}">{img("assets/findings/note.svg", note_alt, "100%")}</a></p>')
     out.append("")
     classes = OrderedDict()
     for f in D["findings"]:
@@ -1004,6 +1024,7 @@ def main():
         build_finding_card(f, rel, idx)
         cards.append(("assets/" + rel, f))
     build_toggle(S)
+    build_note(D)
     build_attack_surface(D, S)
     build_protocols(D, S)
     build_stack(D, S)
