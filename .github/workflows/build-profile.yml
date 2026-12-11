@@ -1,0 +1,31 @@
+name: Rebuild profile README
+
+# Runs whenever tools/profile.json (or the generator) changes, then commits the new README.md + assets/.
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "tools/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Build README and SVG assets
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet fonttools brotli
+          .venv/bin/python tools/build_assets.py
+
+      - name: Commit the result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets
+          git diff --cached --quiet || (git commit -m "Rebuild profile README from profile.json" && git push)
